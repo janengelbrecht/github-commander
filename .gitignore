@@ -1,0 +1,33 @@
+# Operativsystem-filer
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editor- og IDE-opsætning
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Pakker, build- og temp-filer
+*.zip
+*.crx
+*.pem
+*.tmp
+*.bak
+*.log
+dist/
+build/
+
+# Hemmeligheder og lokale miljøfiler (commit ALDRIG tokens)
+.env
+.env.*
+*.token
+secrets.json
+config.local.json
+
+# Node (hvis du senere tilføjer dev-værktøjer/linting)
+node_modules/
+npm-debug.log*

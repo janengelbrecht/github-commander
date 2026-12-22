@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Commander Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="group">
+      <button id="btnLocal" type="button">📁 Lokal</button>
+      <button id="btnRefresh" type="button" title="Genindlæs begge paneler (Ctrl+R)">↻</button>
+    </div>
+    <div class="group grow">
+      <input id="ghToken" type="password" placeholder="GitHub Fine-grained / Classic PAT" autocomplete="off">
+      <input id="ghRepo" type="text" placeholder="ejer/repo" spellcheck="false">
+      <input id="ghBranch" type="text" placeholder="branch (f.eks. main)" spellcheck="false" class="w-branch">
+      <input id="ghCommitMsg" type="text" placeholder="Commit-besked (valgfri)" class="w-msg">
+      <button id="btnConnect" type="button">🔗 Forbind</button>
+    </div>
+    <div class="group">
+      <button id="btnCompare" type="button" title="Sammenlign lokal mappe og GitHub-sti">⇄ Sync/Diff</button>
+      <button id="btnCancel" type="button" disabled>⏹ Afbryd</button>
+    </div>
+  </header>
+
+  <section class="filterbar">
+    <label for="filterInput">Filter:</label>
+    <input id="filterInput" type="text" placeholder="f.eks. *.ts, !node_modules, src/">
+    <span id="globalStatus" class="status-text">Klar</span>
+    <span id="progressText" class="progress-text"></span>
+  </section>
+
+  <main class="panes">
+    <section class="pane active" id="leftPane" data-side="left">
+      <div class="pane-header">
+        <span id="leftPath" class="path">Lokal: (ikke valgt)</span>
+        <span class="badge">LOKAL</span>
+      </div>
+      <div class="col-headers" data-side="left">
+        <button type="button" data-sort="name">Navn</button>
+        <button type="button" data-sort="size">Størrelse</button>
+        <button type="button" data-sort="date">Ændret</button>
+      </div>
+      <div class="file-list" id="localList" tabindex="0" role="listbox" aria-label="Lokale filer"></div>
+      <div class="status-bar">
+        <span id="leftCount">0 elementer</span>
+        <span id="leftSelected">0 markeret</span>
+      </div>
+    </section>
+
+    <section class="pane" id="rightPane" data-side="right">
+      <div class="pane-header">
+        <span id="rightPath" class="path">GitHub: /</span>
+        <span class="badge">GITHUB</span>
+      </div>
+      <div class="col-headers" data-side="right">
+        <button type="button" data-sort="name">Navn</button>
+        <button type="button" data-sort="size">Størrelse</button>
+        <button type="button" data-sort="type">Type</button>
+      </div>
+      <div class="file-list" id="githubList" tabindex="0" role="listbox" aria-label="GitHub filer"></div>
+      <div class="status-bar">
+        <span id="rightCount">0 elementer</span>
+        <span id="rightSelected">0 markeret</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="log-drawer" id="logDrawer">
+    <div class="log-header">
+      <span>Aktivitetslog</span>
+      <button id="btnClearLog" type="button">Ryd</button>
+    </div>
+    <div id="logList" class="log-list"></div>
+  </section>
+
+  <footer class="fkey-bar">
+    <button type="button" data-key="Tab"><kbd>Tab</kbd> Panel</button>
+    <button type="button" data-key="F3"><kbd>F3</kbd> Vis</button>
+    <button type="button" data-key="F4"><kbd>F4</kbd> Redigér</button>
+    <button type="button" data-key="F5"><kbd>F5</kbd> Kopier</button>
+    <button type="button" data-key="F6"><kbd>F6</kbd> Flyt</button>
+    <button type="button" data-key="F7"><kbd>F7</kbd> Ny mappe</button>
+    <button type="button" data-key="F8"><kbd>F8</kbd> Slet</button>
+  </footer>
+
+  <dialog id="viewerDialog" class="modal">
+    <div class="modal-head">
+      <strong id="viewerTitle">Fil</strong>
+      <div class="modal-actions">
+        <button id="btnSaveFile" type="button">Gem & Commit</button>
+        <button id="btnCloseViewer" type="button">Luk</button>
+      </div>
+    </div>
+    <div class="editor-wrap">
+      <pre id="lineNumbers" class="line-numbers" aria-hidden="true"></pre>
+      <textarea id="viewerArea" spellcheck="false"></textarea>
+    </div>
+  </dialog>
+
+  <dialog id="diffDialog" class="modal">
+    <div class="modal-head">
+      <strong>Sync / Diff (Lokal vs. GitHub)</strong>
+      <div class="modal-actions">
+        <button id="btnPushDiff" type="button">Upload ændrede → GitHub (1 commit)</button>
+        <button id="btnCloseDiff" type="button">Luk</button>
+      </div>
+    </div>
+    <div id="diffSummary" class="diff-summary"></div>
+    <div id="diffList" class="diff-list"></div>
+  </dialog>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
